@@ -32,13 +32,9 @@ function Speakers() {
   })
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <header className="reveal max-w-2xl">
-        <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Спикеры</h1>
-        <p className="mt-2 text-ink-soft">
-          Участники клуба, которые делятся знаниями с докладами. Нажми на карточку —
-          там профиль, соцсети и все выступления.
-        </p>
+    <div className="page-frame">
+      <header>
+        <h1 className="page-heading">Спикеры</h1>
       </header>
 
       <div className="mt-8">
@@ -49,10 +45,9 @@ function Speakers() {
         ) : ordered.length === 0 ? (
           <EmptyState
             title="Спикеров пока нет"
-            hint="Стать первым можно на вкладке «Встречи» — кнопка «Стать спикером»."
           />
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="collection-grid">
             {ordered.map((speaker, i) => (
               <div
                 key={speaker.id}

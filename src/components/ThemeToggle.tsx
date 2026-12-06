@@ -18,6 +18,7 @@ function ThemeToggle() {
     } else {
       delete document.documentElement.dataset.theme
     }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0f0f10' : '#fafafa')
     try {
       localStorage.setItem('theme', theme)
     } catch {
@@ -33,9 +34,9 @@ function ThemeToggle() {
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
       title={isDark ? 'Светлая тема' : 'Тёмная тема'}
-      className="flex h-9 w-9 items-center justify-center rounded-btn border border-line bg-surface text-ink-soft transition-colors duration-200 hover:border-line-strong hover:text-accent"
+      className="btn-ghost theme-toggle"
     >
-      <Icon name={isDark ? 'sun' : 'moon'} size={17} />
+      <Icon name={isDark ? 'sun' : 'moon'} size={20} />
     </button>
   )
 }

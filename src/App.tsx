@@ -44,11 +44,11 @@ function AnimatedRoutes() {
   return (
     // Отступ снизу — вместо убранного футера: на мобильных под контентом стоит
     // фиксированный таб-бар, и без него низ страницы уходил бы под него.
-    <main key={pathname} className="pb-24 sm:pb-10">
+    <main key={pathname} className="site-main" id="main-content" tabIndex={-1}>
       <ErrorBoundary>
         <Suspense
           fallback={
-            <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+            <div className="page-frame">
               <Loading label="Загружаем страницу…" />
             </div>
           }
@@ -80,6 +80,7 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <ScrollToTop />
+        <a href="#main-content" className="skip-link">К содержанию</a>
         <Header />
         <AnimatedRoutes />
         <BottomNav />

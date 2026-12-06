@@ -40,7 +40,7 @@ function Account() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+      <div className="page-frame page-frame--compact">
         <Loading label="Загружаем аккаунт…" />
       </div>
     )
@@ -48,11 +48,11 @@ function Account() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6">
+      <div className="auth-panel">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-accent-strong">
           <BrandIcon brand="telegram" size={28} />
         </span>
-        <h1 className="font-display mt-5 text-2xl font-semibold text-ink">Аккаунт клуба</h1>
+        <h1 className="detail-title mt-5">Аккаунт клуба</h1>
         <p className="mx-auto mt-2 max-w-sm text-ink-soft">
           Войди через Telegram — чтобы подать заявку на участие, взять тему доклада
           и видеть свои выступления.
@@ -71,15 +71,15 @@ function Account() {
   const name = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Участник клуба'
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <header className="reveal flex items-center gap-4">
+    <div className="page-frame page-frame--narrow">
+      <header className="page-intro flex items-center gap-4">
         {user.photo_url ? (
           <img
             src={user.photo_url}
             alt=""
             width={64}
             height={64}
-            className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-line"
+            className="h-16 w-16 shrink-0 rounded-btn object-cover"
           />
         ) : (
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-canvas text-ink-faint">
@@ -87,7 +87,7 @@ function Account() {
           </span>
         )}
         <div className="min-w-0">
-          <h1 className="font-display text-2xl font-semibold text-ink">{name}</h1>
+          <h1 className="detail-title">{name}</h1>
           {user.username ? <p className="text-sm text-ink-faint">@{user.username}</p> : null}
         </div>
       </header>

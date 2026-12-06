@@ -36,7 +36,7 @@ function Tabs({
               role="tab"
               aria-selected={on}
               onClick={() => onChange(item.id)}
-              className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 text-sm font-semibold transition-colors ${
+              className={`-mb-px flex min-h-11 items-center gap-2 border-b-2 text-base font-semibold transition-colors ${
                 on
                   ? 'border-accent text-ink'
                   : 'border-transparent text-ink-faint hover:text-ink'

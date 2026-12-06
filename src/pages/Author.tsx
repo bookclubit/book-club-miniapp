@@ -48,24 +48,24 @@ function Author() {
   const avatar = mediaUrl(author.avatar)
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div className="page-frame">
       <Link to="/books" className="link-back group text-sm">
         <Icon name="arrow-left" size={14} />
         Все книги
       </Link>
 
-      <header className="reveal mt-6 flex flex-col items-center text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left">
+      <header className="detail-panel flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
         {avatar ? (
           <img
             src={avatar}
             alt={`Фото ${author.name}`}
             width={112}
             height={112}
-            className="h-28 w-28 shrink-0 rounded-full object-cover ring-2 ring-line"
+            className="h-28 w-28 shrink-0 rounded-card object-cover grayscale"
           />
         ) : null}
-        <div className="mt-4 min-w-0 sm:mt-0">
-          <h1 className="font-display text-3xl font-semibold text-ink">{author.name}</h1>
+        <div className="min-w-0">
+          <h1 className="detail-title">{author.name}</h1>
           <p className="mt-2 text-ink-soft">
             {author.books.length} {plural(author.books.length, 'книга', 'книги', 'книг')} в клубе
           </p>
@@ -84,9 +84,8 @@ function Author() {
       </header>
 
       <section className="reveal mt-10" style={{ '--reveal-delay': '80ms' } as React.CSSProperties}>
-        <h2 className="font-display text-2xl font-semibold text-ink">Книги</h2>
-        {/* auto-rows-fr — карточки одной высоты, как в каталоге. */}
-        <div className="mt-5 grid auto-rows-fr gap-4 lg:grid-cols-2">
+        <h2 className="section-title section-title--compact">Книги</h2>
+        <div className="collection-grid mt-5">
           {author.books.map(({ folder, meta }, i) => (
             <div
               key={folder}
@@ -103,7 +102,7 @@ function Author() {
 }
 
 function Centered({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">{children}</div>
+  return <div className="page-frame page-frame--narrow">{children}</div>
 }
 
 export default Author

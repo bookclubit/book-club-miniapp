@@ -31,7 +31,7 @@ function BecomeSpeaker() {
 
   if (loading || (user && isLoading)) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+      <div className="page-frame page-frame--compact">
         <Loading label="Проверяем участие…" />
       </div>
     )
@@ -40,15 +40,9 @@ function BecomeSpeaker() {
   if (!user) return <LoginView inTelegram={inTelegram} onLogin={completeLogin} />
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <header className="reveal">
-        <div className="flex items-center gap-2 text-accent">
-          <Icon name="mic" size={20} />
-          <span className="text-xs font-semibold uppercase tracking-widest">Доклады клуба</span>
-        </div>
-        <h1 className="font-display mt-2 text-3xl font-semibold text-ink sm:text-4xl">
-          Стать спикером
-        </h1>
+    <div className="page-frame page-frame--compact">
+      <header>
+        <h1 className="detail-title">Стать спикером</h1>
       </header>
 
       {error ? (
@@ -98,11 +92,11 @@ function LoginView({
   onLogin: (user: PlatformUser) => void
 }) {
   return (
-    <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6">
+    <div className="auth-panel">
       <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-accent-strong">
         <BrandIcon brand="telegram" size={28} />
       </span>
-      <h1 className="font-display mt-5 text-2xl font-semibold text-ink">Стать спикером</h1>
+      <h1 className="detail-title mt-5">Стать спикером</h1>
       <p className="mx-auto mt-2 max-w-sm text-ink-soft">
         Войди через Telegram — по нему клуб узнаёт спикеров, а бот пишет, когда заявку
         одобрят.

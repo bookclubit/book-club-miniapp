@@ -49,17 +49,12 @@ function EventCard({ event, topicSlots, topicSlotsNote, dateOutside }: EventCard
   const moderators = event.type === 'closed-chapter' ? (event.moderators ?? []) : []
 
   return (
-    <article className={`card ${done ? 'opacity-60' : ''}`}>
+    <article className="event-card">
       {/* Верхняя строка: слева — что за встреча, справа — когда. Дата в углу
           карточки, а не в тексте: по ней встречу и находят глазами. */}
       <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-ink-faint">
+        <div className="eyebrow flex flex-wrap items-center gap-2">
           <span>{kind}</span>
-          {done ? (
-            <span className="rounded-full bg-canvas px-2.5 py-0.5 text-[11px] font-medium normal-case tracking-normal text-ink-faint">
-              прошла
-            </span>
-          ) : null}
         </div>
         {dateOutside ? (
           <p className="font-display shrink-0 text-base font-semibold leading-none text-ink">
@@ -80,7 +75,7 @@ function EventCard({ event, topicSlots, topicSlotsNote, dateOutside }: EventCard
         )}
       </div>
 
-      <h3 className="font-display mt-3 text-lg font-semibold leading-snug text-ink">
+      <h3 className="font-display mt-3 text-xl font-semibold leading-snug text-ink sm:text-2xl">
         {event.title}
       </h3>
 

@@ -20,7 +20,7 @@ function SocialLinks() {
   if (links.length === 0) return null
 
   return (
-    <div className="mt-7 flex items-center gap-5">
+    <div className="mt-7 flex flex-wrap items-center gap-2">
       {links.map((p) => (
         <a
           key={p.id}
@@ -29,9 +29,9 @@ function SocialLinks() {
           rel="noreferrer"
           aria-label={p.label}
           title={p.label}
-          className="text-ink-faint transition-colors duration-200 hover:text-ink"
+          className="btn-ghost theme-toggle"
         >
-          <BrandIcon brand={p.id} size={28} />
+          <BrandIcon brand={p.id} size={20} />
         </a>
       ))}
     </div>

@@ -32,46 +32,31 @@ function talkMaterials(talk: SpeakerTalk): Material[] {
 }
 
 /**
- * Состоявшиеся доклады списком с разделителями, материалы иконками — как темы
- * главы. Один список на профиль спикера и на личный профиль: один и тот же
- * доклад не должен выглядеть в двух местах по-разному.
+ * Список выступлений для публичного и личного профилей.
  */
 function TalkList({ talks }: { talks: SpeakerTalk[] }) {
   return (
-    <ul className="divide-y divide-line">
-      {talks.map((t, i) => (
+    <ul className="talk-list">
+      {talks.map((t) => (
         <li
           key={t.eventId + t.talkTitle}
-          className="reveal py-3"
-          style={{ '--reveal-delay': `${100 + i * 50}ms` } as React.CSSProperties}
+          className="talk-row"
         >
-          {/* Название и материалы — на одной строке, дата с книгой — второй.
-              Названия встречи здесь нет: оно повторяет главу. */}
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="min-w-0 font-display text-base font-semibold leading-snug text-ink">
-              {t.talkTitle}
-            </h3>
-            <MaterialLinks items={talkMaterials(t)} />
-          </div>
-
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-faint">
-            <span>
-              {t.date
-                ? formatDateWithYear(t.date)
-                : t.chapterOrder
-                  ? `Глава ${t.chapterOrder}`
-                  : 'Доклад'}
-            </span>
-            {bookTitleById(t.bookId) ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{bookTitleById(t.bookId)}</span>
-              </>
+          <div className="talk-date">
+            {t.date ? (
+              <time dateTime={t.date}>{formatDateWithYear(t.date)}</time>
+            ) : t.chapterOrder ? (
+              `Глава ${t.chapterOrder}`
             ) : null}
+          </div>
+          <div className="talk-content">
+            <h3 className="talk-title">{t.talkTitle}</h3>
+            <p className="talk-book">{bookTitleById(t.bookId)}</p>
             {t.pending ? (
-              <span className="rounded-full bg-canvas px-2 py-0.5">заявка</span>
+              <span className="rounded-btn bg-accent-soft px-2 py-0.5 text-xs">заявка</span>
             ) : null}
           </div>
+          <MaterialLinks items={talkMaterials(t)} />
         </li>
       ))}
     </ul>

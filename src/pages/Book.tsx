@@ -151,8 +151,8 @@ function Book() {
   // Страница-«чтение»: узкая колонка, в широкой строка темы растягивается,
   // а название и материалы разъезжаются по краям.
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link to="/" className="link-back">
+    <div className="page-frame page-frame--narrow">
+      <Link to="/books" className="link-back">
         <Icon name="arrow-left" size={15} />
         Ко всем книгам
       </Link>
@@ -166,7 +166,7 @@ function Book() {
       ) : (
         <>
           {meta ? (
-            <header className="reveal mt-8 flex flex-col gap-8 sm:flex-row sm:gap-10">
+            <header className="detail-panel flex flex-col gap-6 sm:flex-row sm:gap-10">
               {/* На узком экране колонка во всю ширину: обложка по центру
                   и крупнее. */}
               <div className="w-full shrink-0 self-start sm:w-44">
@@ -182,7 +182,7 @@ function Book() {
               </div>
 
               <div className="min-w-0">
-                <h1 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+                <h1 className="detail-title">
                   {meta.title}
                 </h1>
                 {meta.title_original ? (
@@ -232,7 +232,7 @@ function Book() {
             {/* Глав бывает больше десятка: вместо прокрутки — фильтр по главе.
                 «Все главы» — состояние по умолчанию. */}
             {shown.length > 3 ? (
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Фильтр по главе">
                 <Pill size="sm" active={only === 'all'} onClick={() => setOnly('all')}>
                   Все главы
                 </Pill>

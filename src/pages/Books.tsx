@@ -20,10 +20,9 @@ function Books() {
   const countBy = (cat: BookCategory) => books.filter((b) => b.meta.category === cat).length
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <header className="reveal">
-        <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Книги</h1>
-        <p className="mt-2 text-ink-soft">Что читаем, что прочитали и что в планах.</p>
+    <div className="page-frame">
+      <header>
+        <h1 className="page-heading">Книги</h1>
       </header>
 
       {books.length > 0 && (
@@ -54,8 +53,7 @@ function Books() {
         ) : visible.length === 0 ? (
           <EmptyState title="В этой категории пока пусто" hint="Загляните в другие вкладки." />
         ) : (
-          // auto-rows-fr — все карточки одной высоты, а не только соседи по ряду.
-          <div className="grid auto-rows-fr gap-4 lg:grid-cols-2">
+          <div className="collection-grid">
             {visible.map(({ folder, meta }, i) => (
               <div
                 key={folder}

@@ -81,13 +81,9 @@ function Meetings() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <header className="reveal">
-        <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Встречи</h1>
-        <p className="mt-2 text-ink-soft">
-          План ближайших встреч и архив с записями. Хочешь выступить — выбирай
-          свободную тему из плана.
-        </p>
+    <div className="page-frame page-frame--narrow">
+      <header>
+        <h1 className="page-heading">Встречи</h1>
       </header>
 
       <div className="reveal mt-6" style={{ '--reveal-delay': '60ms' } as React.CSSProperties}>

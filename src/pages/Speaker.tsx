@@ -6,7 +6,6 @@ import EmptyState from '../components/EmptyState'
 import ErrorState from '../components/ErrorState'
 import Icon from '../components/Icon'
 import Loading from '../components/Loading'
-import Pill from '../components/Pill'
 import TalkList from '../components/TalkList'
 import {
   bookTitleById,
@@ -17,6 +16,7 @@ import {
   mediaUrl,
 } from '../lib/api'
 import type { ChapterTopics, TopicClaim } from '../lib/api'
+import { plural } from '../lib/format'
 import { collectSpeakerTalks, filterTalks, talkFilterOptions } from '../lib/speakers'
 import { SPEAKER_SOCIALS } from '../types'
 import type { ClubEvent, IndexSpeaker } from '../types'
@@ -67,44 +67,60 @@ function Speaker() {
   const years = options.years
   const visible = filterTalks(talks, { book, year })
 
-  const socials = SPEAKER_SOCIALS.map((s) => ({
-    ...s,
-    url: speaker.socials?.[s.id]?.trim(),
-  })).filter((s): s is { id: (typeof s)['id']; label: string; url: string } => Boolean(s.url))
+  const socials = SPEAKER_SOCIALS.flatMap((social) => {
+    const url = speaker.socials?.[social.id]?.trim()
+    if (!url) return []
+    const handle = social.id === 'telegram'
+      ? url.match(/^https:\/\/t\.me\/([a-z\d_]+)\/?$/i)?.[1]
+      : undefined
+    return [{ ...social, url, text: handle ? `@${handle}` : social.label }]
+  })
+  const [firstName, ...lastName] = speaker.name.split(' ')
+  const avatar = mediaUrl(speaker.avatar)
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link to="/speakers" className="link-back group text-sm">
-        <Icon name="arrow-left" size={14} />
-        Все спикеры
-      </Link>
-
-      <header className="reveal mt-6 flex flex-col items-center text-center sm:flex-row sm:items-start sm:gap-6 sm:text-left">
-        <img
-          src={mediaUrl(speaker.avatar)}
-          alt={`Аватар ${speaker.name}`}
-          width={112}
-          height={112}
-          className="h-28 w-28 shrink-0 rounded-full object-cover ring-2 ring-line"
-        />
-        <div className="mt-4 min-w-0 sm:mt-0">
-          <h1 className="font-display text-3xl font-semibold text-ink">{speaker.name}</h1>
+    <div>
+      <header className="speaker-poster">
+        <h1 className="speaker-poster-title" aria-label={speaker.name}>
+          <span>{firstName}</span>
+          {lastName.length > 0 ? <span>{lastName.join(' ')}</span> : null}
+        </h1>
+        {avatar ? (
+          <div className="speaker-portrait">
+            <img src={avatar} alt="" width={365} height={330} />
+          </div>
+        ) : null}
+        <div className="speaker-facts">
+          <div className="speaker-fact">
+            <Link to="/speakers" className="link-back">
+              <Icon name="arrow-left" size={16} />
+              Все спикеры
+            </Link>
+          </div>
+          <div className="speaker-fact">
+            <a href="#speaker-talks-heading" className="link-back">
+              {claims.isLoading
+                ? 'К докладам'
+                : `${talks.length} ${plural(talks.length, 'доклад', 'доклада', 'докладов')}`}
+              <Icon name="arrow-down" size={16} />
+            </a>
+          </div>
           {speaker.bio ? (
-            <p className="mt-2 leading-relaxed text-ink-soft">{speaker.bio}</p>
+            <p className="speaker-bio text-ink-soft">{speaker.bio}</p>
           ) : null}
           {socials.length > 0 ? (
-            <div className="mt-4 flex items-center justify-center gap-4 sm:justify-start">
+            <div className="speaker-fact speaker-socials">
               {socials.map((s) => (
                 <a
                   key={s.id}
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={s.label}
                   title={s.label}
-                  className="text-ink-faint transition-colors duration-200 hover:text-ink"
+                  className="speaker-social"
                 >
-                  <BrandIcon brand={s.id} size={24} />
+                  <BrandIcon brand={s.id} size={19} />
+                  {s.text}
                 </a>
               ))}
             </div>
@@ -112,8 +128,8 @@ function Speaker() {
         </div>
       </header>
 
-      <section className="reveal mt-10" style={{ '--reveal-delay': '80ms' } as React.CSSProperties}>
-        <h2 className="font-display text-2xl font-semibold text-ink">Доклады</h2>
+      <section className="ledger-frame speaker-talks" aria-labelledby="speaker-talks-heading">
+        <h2 className="section-title" id="speaker-talks-heading">Доклады</h2>
 
         {claims.error ? (
           <p className="mt-2 text-xs text-ink-faint">
@@ -121,35 +137,56 @@ function Speaker() {
           </p>
         ) : null}
 
-        {books.length > 1 ? (
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Pill active={book === 'all'} onClick={() => setBook('all')}>
-              Все книги
-            </Pill>
-            {books.map((b) => (
-              <Pill key={b.id} active={book === b.id} onClick={() => setBook(b.id)}>
-                {b.title}
-              </Pill>
-            ))}
+        {books.length > 1 || years.length > 1 ? (
+          <div className="talk-filters" role="group" aria-label="Фильтры докладов">
+            {books.length > 1 ? (
+              <label className="select-wrap">
+                <span className="sr-only">Книга</span>
+                <select className="filter-select" value={book} onChange={(e) => setBook(e.target.value)}>
+                  <option value="all">Все книги</option>
+                  {books.map((b) => (
+                    <option key={b.id} value={b.id}>{b.title}</option>
+                  ))}
+                </select>
+                <Icon name="chevron" size={16} />
+              </label>
+            ) : null}
+            {years.length > 1 ? (
+              <label className="select-wrap">
+                <span className="sr-only">Год</span>
+                <select className="filter-select" value={year} onChange={(e) => setYear(e.target.value)}>
+                  <option value="all">Все годы</option>
+                  {years.map((y) => (
+                    <option key={y} value={y}>{y}</option>
+                  ))}
+                </select>
+                <Icon name="chevron" size={16} />
+              </label>
+            ) : null}
           </div>
         ) : null}
 
-        {years.length > 1 ? (
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Pill active={year === 'all'} onClick={() => setYear('all')}>
-              Все годы
-            </Pill>
-            {years.map((y) => (
-              <Pill key={y} active={year === y} onClick={() => setYear(y)}>
-                {y}
-              </Pill>
-            ))}
-          </div>
-        ) : null}
-
-        <div className="mt-6">
+        <div className="mt-3">
           {visible.length === 0 ? (
-            <EmptyState title="Докладов пока нет" hint="Скоро появятся выступления." />
+            talks.length > 0 ? (
+              <EmptyState
+                title="По этим фильтрам докладов нет"
+                action={
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => {
+                      setBook('all')
+                      setYear('all')
+                    }}
+                  >
+                    Сбросить фильтры
+                  </button>
+                }
+              />
+            ) : (
+              <EmptyState title="Докладов пока нет" hint="Скоро появятся выступления." />
+            )
           ) : (
             <TalkList talks={visible} />
           )}
@@ -160,7 +197,7 @@ function Speaker() {
 }
 
 function Centered({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">{children}</div>
+  return <div className="page-frame page-frame--narrow">{children}</div>
 }
 
 export default Speaker
